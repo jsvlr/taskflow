@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Pages\Auth\Login;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -22,6 +23,7 @@ use Caresome\FilamentAuthDesigner\AuthDesignerPlugin;
 use Caresome\FilamentAuthDesigner\Data\AuthPageConfig;
 use Caresome\FilamentAuthDesigner\Enums\MediaPosition;
 use Caresome\FilamentAuthDesigner\View\AuthDesignerRenderHook;
+use Filament\Auth\MultiFactor\App\AppAuthentication;
 
 class AdminPanelProvider extends PanelProvider
 {
@@ -34,10 +36,17 @@ class AdminPanelProvider extends PanelProvider
             ->viteTheme('resources/css/filament/admin/theme.css')
             ->brandName('TaskFlow')
             ->login()
+            ->profile(isSimple: false)
             ->passwordReset()
             ->registration()
+            ->multiFactorAuthentication(
+                AppAuthentication::make()
+                    ->recoverable()
+                    ->recoveryCodeCount(10)
+                    ->codeWindow(5)
+            )
             ->colors([
-                'primary' => Color::Amber,
+                'primary' => Color::Teal,
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
@@ -47,19 +56,16 @@ class AdminPanelProvider extends PanelProvider
             ->plugins([
                 AuthDesignerPlugin::make()
                     ->themeToggle()
-                    ->registration(fn(AuthPageConfig $config) => $config
-                        ->media(asset('storage/auth/auth-panel-background.jpg'))
-                        ->mediaPosition(MediaPosition::Left)
-                        ->mediaSize('50%')
-                        ->renderHook(AuthDesignerRenderHook::MediaOverlay, fn() => view('auth.testimonial')))
                     ->login(
                         fn(AuthPageConfig $config) => $config
+                            ->usingPage(Login::class)
                             ->media(asset('storage/auth/auth-panel-background.jpg'))
                             ->mediaPosition(MediaPosition::Left)
                             ->mediaSize('50%')
                             ->renderHook(AuthDesignerRenderHook::MediaOverlay, fn() => view('auth.testimonial'))
                     ),
             ])
+
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
             ->widgets([
                 AccountWidget::class,
