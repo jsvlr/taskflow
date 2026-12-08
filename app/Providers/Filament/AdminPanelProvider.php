@@ -18,6 +18,10 @@ use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
+use Caresome\FilamentAuthDesigner\AuthDesignerPlugin;
+use Caresome\FilamentAuthDesigner\Data\AuthPageConfig;
+use Caresome\FilamentAuthDesigner\Enums\MediaPosition;
+use Caresome\FilamentAuthDesigner\View\AuthDesignerRenderHook;
 
 class AdminPanelProvider extends PanelProvider
 {
@@ -28,7 +32,10 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->viteTheme('resources/css/filament/admin/theme.css')
+            ->brandName('TaskFlow')
             ->login()
+            ->passwordReset()
+            ->registration()
             ->colors([
                 'primary' => Color::Amber,
             ])
@@ -36,6 +43,22 @@ class AdminPanelProvider extends PanelProvider
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
             ->pages([
                 Dashboard::class,
+            ])
+            ->plugins([
+                AuthDesignerPlugin::make()
+                    ->themeToggle()
+                    ->registration(fn(AuthPageConfig $config) => $config
+                        ->media(asset('storage/auth/auth-panel-background.jpg'))
+                        ->mediaPosition(MediaPosition::Left)
+                        ->mediaSize('50%')
+                        ->renderHook(AuthDesignerRenderHook::MediaOverlay, fn() => view('auth.testimonial')))
+                    ->login(
+                        fn(AuthPageConfig $config) => $config
+                            ->media(asset('storage/auth/auth-panel-background.jpg'))
+                            ->mediaPosition(MediaPosition::Left)
+                            ->mediaSize('50%')
+                            ->renderHook(AuthDesignerRenderHook::MediaOverlay, fn() => view('auth.testimonial'))
+                    ),
             ])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
             ->widgets([
