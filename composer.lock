@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "216208b97c436d8ca08da0ab50117202",
+    "content-hash": "6114627f5ef4188a5247d634376a7f83",
     "packages": [
         {
             "name": "anourvalar/eloquent-serialize",
@@ -3715,6 +3715,55 @@
                 }
             ],
             "time": "2026-12-07T16:18:29+00:00"
+        },
+        {
+            "name": "matondojk/filament-avatar-picker",
+            "version": "v4.0.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/matondojk/filament-avatar-picker.git",
+                "reference": "a39bd6abb52ba629a8b279997e9cdfd18ff5a904"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/matondojk/filament-avatar-picker/zipball/a39bd6abb52ba629a8b279997e9cdfd18ff5a904",
+                "reference": "a39bd6abb52ba629a8b279997e9cdfd18ff5a904",
+                "shasum": ""
+            },
+            "require": {
+                "filament/filament": "^3.0|^4.0|^5.0",
+                "illuminate/support": "^10.0|^11.0|^12.0|^13.0",
+                "php": "^8.1"
+            },
+            "type": "filament-plugin",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "MatondoJK\\FilamentAvatarPicker\\FilamentAvatarPickerServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "MatondoJK\\FilamentAvatarPicker\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "MatondoJK",
+                    "email": "matondo@example.com"
+                }
+            ],
+            "description": "A beautiful, highly-customizable avatar gallery and upload picker component for Filament PHP.",
+            "support": {
+                "issues": "https://github.com/matondojk/filament-avatar-picker/issues",
+                "source": "https://github.com/matondojk/filament-avatar-picker/tree/v4.0.1"
+            },
+            "time": "2026-09-10T14:53:33+00:00"
         },
         {
             "name": "monolog/monolog",

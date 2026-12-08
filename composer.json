@@ -11,7 +11,8 @@
         "caresome/filament-auth-designer": "^3.1",
         "filament/filament": "^4.0",
         "laravel/framework": "^12.0",
-        "laravel/tinker": "^2.10.1"
+        "laravel/tinker": "^2.10.1",
+        "matondojk/filament-avatar-picker": "^4.0"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
