@@ -51,7 +51,7 @@ class AdminPanelProvider extends PanelProvider
                     ->codeWindow(5)
             )
             ->colors([
-                'primary' => Color::Teal,
+                'primary' => Color::Blue,
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
@@ -60,6 +60,7 @@ class AdminPanelProvider extends PanelProvider
             ])
 
             ->plugins([
+                FilamentShieldPlugin::make(),
                 AuthDesignerPlugin::make()
                     ->themeToggle()
                     ->login(
@@ -70,7 +71,7 @@ class AdminPanelProvider extends PanelProvider
                             ->mediaSize('50%')
                             ->renderHook(AuthDesignerRenderHook::MediaOverlay, fn() => view('auth.testimonial'))
                     ),
-                FilamentShieldPlugin::make(),
+
             ])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
             ->widgets([
