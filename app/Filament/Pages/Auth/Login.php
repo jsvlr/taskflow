@@ -17,6 +17,7 @@ class Login extends BaseLogin
         return parent::getEmailFormComponent()
             ->autocomplete(false)
             ->placeholder('you@example.com')
+            ->default('admin@taskflow.com')
             ->prefixIcon(Heroicon::OutlinedViewfinderCircle);
     }
 
@@ -25,6 +26,7 @@ class Login extends BaseLogin
     {
         return parent::getPasswordFormComponent()
             ->placeholder('Enter your password')
+            ->default('password')
             ->prefixIcon(Heroicon::OutlinedLockClosed);
     }
 
